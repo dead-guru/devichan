@@ -26,6 +26,7 @@ RUN apt-get update && apt-get install -y \
         gettext \
         imagemagick \
         locales locales-all \
+    && apt-get satisfy -y --no-remove 'libbrotli1 (>= 1.0.9-2+deb12u1)' \
     && docker-php-ext-configure gd --with-webp=/usr/include/webp --with-jpeg=/usr/include --with-freetype=/usr/include/freetype2/ \
     && pecl install redis imagick igbinary \
     && docker-php-ext-install exif gd zip intl pdo_mysql mysqli bcmath gettext iconv mbstring curl \
